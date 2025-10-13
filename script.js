@@ -3317,14 +3317,22 @@ class TruthOrDareGame {
             console.log(`📞 Handling answer from ${data.from}`);
             const peerConnection = this.peerConnections[data.from];
             if (peerConnection) {
-                await peerConnection.setRemoteDescription(data.answer);
-                console.log(`📞 Answer processed for ${data.from}`);
+                // Check connection state before setting remote description
+                if (peerConnection.signalingState === 'have-local-offer') {
+                    await peerConnection.setRemoteDescription(data.answer);
+                    console.log(`📞 Answer processed for ${data.from}`);
+                } else {
+                    console.warn(`📞 Ignoring answer from ${data.from} - wrong signaling state: ${peerConnection.signalingState}`);
+                }
             } else {
                 console.warn(`No peer connection found for ${data.from}`);
             }
         } catch (error) {
             console.error('Error handling answer:', error);
-            this.showNotification('Voice Connection Error', 'Failed to process voice connection', 'error');
+            // Don't show notification for state errors as they're often non-critical
+            if (!error.message.includes('Called in wrong state')) {
+                this.showNotification('Voice Connection Error', 'Failed to process voice connection', 'error');
+            }
         }
     }
     
@@ -3333,8 +3341,13 @@ class TruthOrDareGame {
             console.log(`🧊 Handling ICE candidate from ${data.from}`);
             const peerConnection = this.peerConnections[data.from];
             if (peerConnection) {
-                await peerConnection.addIceCandidate(data.candidate);
-                console.log(`🧊 ICE candidate processed for ${data.from}`);
+                // Check if connection is in a valid state for ICE candidates
+                if (peerConnection.signalingState !== 'closed' && peerConnection.connectionState !== 'closed') {
+                    await peerConnection.addIceCandidate(data.candidate);
+                    console.log(`🧊 ICE candidate processed for ${data.from}`);
+                } else {
+                    console.warn(`🧊 Ignoring ICE candidate from ${data.from} - connection closed`);
+                }
             } else {
                 console.warn(`No peer connection found for ICE candidate from ${data.from}`);
             }
@@ -3373,6 +3386,12 @@ class TruthOrDareGame {
     
     async createPeerConnection(playerId) {
         try {
+            // Check if connection already exists
+            if (this.peerConnections[playerId]) {
+                console.log(`📞 Connection to ${playerId} already exists, skipping`);
+                return;
+            }
+            
             // Detect mobile device for optimized configuration
             const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
             
