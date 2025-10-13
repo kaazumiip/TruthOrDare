@@ -286,6 +286,7 @@ class TruthOrDareGame {
             }
         }
     }
+
     
     clearUnreadMessages() {
         this.unreadMessages = 0;
@@ -430,6 +431,7 @@ class TruthOrDareGame {
         // Landing page buttons
         document.getElementById('createRoomBtn').addEventListener('click', () => this.showCreateRoom());
         document.getElementById('joinRoomBtn').addEventListener('click', () => this.showJoinRoom());
+        
         
         // Create room page
         document.getElementById('createRoomSubmitBtn').addEventListener('click', () => this.createRoom());
@@ -646,10 +648,33 @@ class TruthOrDareGame {
         });
         
         this.socket.on('player-joined', (data) => {
+            console.log('📱 Player joined event received:', data);
+            
             this.players = data.players;
+            
+            // Mobile-specific debugging
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            console.log(`📱 Mobile device: ${isMobile}, Players count: ${this.players.length}`);
+            
+            // Update all player lists with mobile optimization
             this.updatePlayersList();
             this.updateRoomPlayersList();
             this.updateGameDisplay();
+            this.updateVisiblePlayerList();
+            
+            // Mobile-specific delay for DOM updates
+            if (isMobile) {
+                setTimeout(() => {
+                    this.updateVisiblePlayerList();
+                    console.log('📱 Mobile delayed update completed');
+                }, 100);
+                
+                // Force mobile update
+                setTimeout(() => {
+                    this.forceMobilePlayerListUpdate();
+                }, 300);
+            }
+            
             this.addChatMessage('System', `${data.player.name} joined the game!`, false);
             
             // Enhanced notification for host
@@ -664,9 +689,6 @@ class TruthOrDareGame {
             
             // Update room status
             this.updateRoomStatus();
-            
-            // Ensure visible player list is updated
-            this.updateVisiblePlayerList();
             
             console.log('👥 Player joined, total players:', this.players.length);
             
@@ -686,12 +708,40 @@ class TruthOrDareGame {
         });
         
         this.socket.on('player-left', (data) => {
+            console.log('📱 Player left event received:', data);
+            
             this.players = data.players;
+            
+            // Mobile-specific debugging
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            console.log(`📱 Mobile device: ${isMobile}, Players count: ${this.players.length}`);
+            
+            // Update all player lists with mobile optimization
             this.updatePlayersList();
             this.updateRoomPlayersList();
             this.updateGameDisplay();
             this.updateVisiblePlayerList();
+            
+            // Mobile-specific delay for DOM updates
+            if (isMobile) {
+                setTimeout(() => {
+                    this.updateVisiblePlayerList();
+                    console.log('📱 Mobile delayed update completed for player left');
+                }, 100);
+                
+                // Force mobile update
+                setTimeout(() => {
+                    this.forceMobilePlayerListUpdate();
+                }, 300);
+            }
+            
             this.addChatMessage('System', `${data.player} left the game`, false);
+            this.showNotification('Player Left', `${data.player} left the room!`, 'player-left');
+            
+            // Update room status
+            this.updateRoomStatus();
+            
+            console.log('👥 Player left, total players:', this.players.length);
         });
         
         this.socket.on('room-error', (data) => {
@@ -1650,8 +1700,20 @@ class TruthOrDareGame {
             return;
         }
         
+        // Check if jsQR is available
+        if (typeof jsQR === 'undefined') {
+            this.showNotification('QR scanning library not loaded. Please refresh the page.', 'error');
+            return;
+        }
+        
         // Request camera access
-        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+        navigator.mediaDevices.getUserMedia({ 
+            video: { 
+                facingMode: 'environment',
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+            } 
+        })
             .then(stream => {
                 console.log('Camera access granted');
                 this.showNotification('Camera access granted! Point at a QR code', 'success');
@@ -1663,9 +1725,9 @@ class TruthOrDareGame {
                 // Store stream for cleanup
                 this.cameraStream = stream;
                 
-                // For now, we'll simulate QR code detection
-                // In a real implementation, you'd use a QR code library like jsQR
-                this.simulateQRDetection();
+                // Create video element and start scanning
+                this.setupVideoElement(stream);
+                this.startQRDetectionLoop();
             })
             .catch(error => {
                 console.error('Camera access denied:', error);
@@ -1681,6 +1743,18 @@ class TruthOrDareGame {
             this.cameraStream = null;
         }
         
+        // Stop the detection loop
+        if (this.qrDetectionInterval) {
+            clearInterval(this.qrDetectionInterval);
+            this.qrDetectionInterval = null;
+        }
+        
+        // Remove video element
+        const existingVideo = document.getElementById('qrScannerVideo');
+        if (existingVideo) {
+            existingVideo.remove();
+        }
+        
         // Update UI
         document.getElementById('startQRScannerBtn').style.display = 'inline-block';
         document.getElementById('stopQRScannerBtn').style.display = 'none';
@@ -1688,24 +1762,86 @@ class TruthOrDareGame {
         this.showNotification('QR scanner stopped', 'info');
     }
     
-    simulateQRDetection() {
-        // For now, we'll simulate QR detection since we don't have a video stream setup
-        // In a real implementation, you'd process the video stream frame by frame
-        setTimeout(() => {
-            // This is just a demo - in reality you'd process video frames
-            console.log('Camera QR scanner is active - point at a QR code');
-            this.showNotification('Camera active - point at QR code', 'info');
-            
-            // For demo purposes, we'll simulate detection after 5 seconds
-            setTimeout(() => {
-                const simulatedRoomCode = 'DEMO123';
-                this.showNotification(`QR Code detected: ${simulatedRoomCode}`, 'success');
-                document.getElementById('manualRoomCodeInput').value = simulatedRoomCode;
-                this.updateScannerSuccess(simulatedRoomCode);
-                this.stopQRScanner();
-            }, 5000);
-        }, 1000);
+    setupVideoElement(stream) {
+        // Remove any existing video element
+        const existingVideo = document.getElementById('qrScannerVideo');
+        if (existingVideo) {
+            existingVideo.remove();
+        }
+        
+        // Create video element
+        const video = document.createElement('video');
+        video.id = 'qrScannerVideo';
+        video.srcObject = stream;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.style.width = '100%';
+        video.style.height = '300px';
+        video.style.objectFit = 'cover';
+        video.style.borderRadius = '10px';
+        
+        // Create canvas for QR detection
+        const canvas = document.createElement('canvas');
+        canvas.id = 'qrScannerCanvas';
+        canvas.style.display = 'none';
+        
+        // Insert video and canvas into the scanner area
+        const scannerArea = document.getElementById('qrDropZone');
+        const placeholder = document.getElementById('qrPlaceholder');
+        
+        if (placeholder) {
+            placeholder.style.display = 'none';
+        }
+        
+        scannerArea.appendChild(video);
+        scannerArea.appendChild(canvas);
+        
+        // Wait for video to be ready
+        video.addEventListener('loadedmetadata', () => {
+            console.log('Video ready for QR scanning');
+            this.showNotification('Camera ready - point at QR code', 'success');
+        });
     }
+    
+    startQRDetectionLoop() {
+        const video = document.getElementById('qrScannerVideo');
+        const canvas = document.getElementById('qrScannerCanvas');
+        
+        if (!video || !canvas) {
+            console.error('Video or canvas element not found');
+            return;
+        }
+        
+        // Set canvas dimensions to match video
+        const updateCanvasSize = () => {
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+        };
+        
+        // Start detection loop
+        this.qrDetectionInterval = setInterval(() => {
+            if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                updateCanvasSize();
+                
+                // Get canvas context
+                const context = canvas.getContext('2d');
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                
+                // Get image data
+                const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+                
+                // Try to detect QR code
+                const code = jsQR(imageData.data, imageData.width, imageData.height);
+                
+                if (code) {
+                    console.log('QR Code detected:', code.data);
+                    this.handleQRCodeDetected(code.data);
+                    this.stopQRScanner();
+                }
+            }
+        }, 100); // Check every 100ms
+    }
+    
     
     joinWithManualCode() {
         const roomCode = document.getElementById('manualRoomCodeInput').value.trim().toUpperCase();
@@ -1806,36 +1942,86 @@ class TruthOrDareGame {
         const visiblePlayerListContainer = document.getElementById('visiblePlayerListContainer');
         const visiblePlayerCount = document.getElementById('visiblePlayerCount');
         
+        // Mobile device detection for debugging
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
         console.log('🔍 Updating visible player list:', {
             visiblePlayerList: !!visiblePlayerList,
             visiblePlayerListContainer: !!visiblePlayerListContainer,
             visiblePlayerCount: !!visiblePlayerCount,
             isHost: this.isHost,
-            playersCount: this.players.length
+            playersCount: this.players.length,
+            isMobile: isMobile,
+            userAgent: navigator.userAgent.substring(0, 50) + '...'
         });
         
-        if (!visiblePlayerList || !visiblePlayerListContainer || !visiblePlayerCount) {
-            console.log('❌ Missing elements for visible player list');
+        // Mobile-specific element finding with retry
+        if (isMobile && (!visiblePlayerList || !visiblePlayerListContainer || !visiblePlayerCount)) {
+            console.log('📱 Mobile: Elements not found, retrying...');
+            
+            // Wait a bit and try again for mobile
+            setTimeout(() => {
+                const retryVisiblePlayerList = document.getElementById('visiblePlayerList');
+                const retryVisiblePlayerListContainer = document.getElementById('visiblePlayerListContainer');
+                const retryVisiblePlayerCount = document.getElementById('visiblePlayerCount');
+                
+                if (retryVisiblePlayerList && retryVisiblePlayerListContainer && retryVisiblePlayerCount) {
+                    console.log('📱 Mobile: Elements found on retry, updating...');
+                    this.updateVisiblePlayerList();
+                } else {
+                    console.log('📱 Mobile: Elements still not found after retry');
+                }
+            }, 500);
+            
             return;
         }
         
-        // Show for all players now
-        visiblePlayerList.style.display = 'block';
-        visiblePlayerList.style.visibility = 'visible';
-        visiblePlayerList.style.opacity = '1';
-        visiblePlayerList.style.position = 'relative';
-        visiblePlayerList.style.zIndex = '10';
+        if (!visiblePlayerList || !visiblePlayerListContainer || !visiblePlayerCount) {
+            console.log('❌ Missing elements for visible player list');
+            console.log('Available elements:', {
+                visiblePlayerList: document.getElementById('visiblePlayerList'),
+                visiblePlayerListContainer: document.getElementById('visiblePlayerListContainer'),
+                visiblePlayerCount: document.getElementById('visiblePlayerCount')
+            });
+            return;
+        }
+        
+        // Mobile-specific styling adjustments
+        if (isMobile) {
+            visiblePlayerList.style.display = 'block';
+            visiblePlayerList.style.visibility = 'visible';
+            visiblePlayerList.style.opacity = '1';
+            visiblePlayerList.style.position = 'relative';
+            visiblePlayerList.style.zIndex = '10';
+            visiblePlayerList.style.width = '100%';
+            visiblePlayerList.style.maxWidth = '100%';
+            console.log('📱 Applied mobile-specific styling to visible player list');
+        } else {
+            // Show for all players now
+            visiblePlayerList.style.display = 'block';
+            visiblePlayerList.style.visibility = 'visible';
+            visiblePlayerList.style.opacity = '1';
+            visiblePlayerList.style.position = 'relative';
+            visiblePlayerList.style.zIndex = '10';
+        }
+        
         console.log('✅ Showing visible player list for all players');
         
-        // Update player count
-        visiblePlayerCount.textContent = this.players.length;
+        // Update player count with mobile-specific handling
+        if (visiblePlayerCount) {
+            visiblePlayerCount.textContent = this.players.length;
+            console.log(`📊 Updated player count to: ${this.players.length}`);
+        }
         
         // Clear existing players
-        visiblePlayerListContainer.innerHTML = '';
+        if (visiblePlayerListContainer) {
+            visiblePlayerListContainer.innerHTML = '';
+            console.log('🧹 Cleared existing players from container');
+        }
         
         console.log('👥 Adding players to visible list:', this.players);
         
-        // Add each player
+        // Add each player with mobile optimization
         if (this.players.length === 0) {
             // Show empty state
             const emptyState = document.createElement('div');
@@ -3840,11 +4026,124 @@ class TruthOrDareGame {
         document.getElementById('voiceToggleBtn').style.background = '';
         document.getElementById('chatToggleBtn').style.background = '';
     }
+    
+    // Mobile-specific player list refresh
+    refreshMobilePlayerList() {
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
+        if (isMobile) {
+            console.log('📱 Mobile player list refresh triggered');
+            
+            // Force update all player lists
+            this.updatePlayersList();
+            this.updateRoomPlayersList();
+            this.updateGameDisplay();
+            this.updateVisiblePlayerList();
+            
+            // Multiple mobile-specific refreshes with different delays
+            setTimeout(() => {
+                this.updateVisiblePlayerList();
+                console.log('📱 Mobile delayed refresh 1 completed');
+            }, 200);
+            
+            setTimeout(() => {
+                this.updateVisiblePlayerList();
+                console.log('📱 Mobile delayed refresh 2 completed');
+            }, 500);
+            
+            setTimeout(() => {
+                this.updateVisiblePlayerList();
+                console.log('📱 Mobile delayed refresh 3 completed');
+            }, 1000);
+        }
+    }
+    
+    // Force mobile player list update
+    forceMobilePlayerListUpdate() {
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        
+        if (isMobile) {
+            console.log('📱 Force mobile player list update triggered');
+            
+            // Try to find elements with multiple attempts
+            let attempts = 0;
+            const maxAttempts = 5;
+            
+            const tryUpdate = () => {
+                attempts++;
+                console.log(`📱 Mobile update attempt ${attempts}/${maxAttempts}`);
+                
+                const visiblePlayerList = document.getElementById('visiblePlayerList');
+                const visiblePlayerListContainer = document.getElementById('visiblePlayerListContainer');
+                const visiblePlayerCount = document.getElementById('visiblePlayerCount');
+                
+                if (visiblePlayerList && visiblePlayerListContainer && visiblePlayerCount) {
+                    console.log('📱 Mobile: Elements found, updating player list');
+                    
+                    // Force update
+                    visiblePlayerCount.textContent = this.players.length;
+                    visiblePlayerListContainer.innerHTML = '';
+                    
+                    // Add players
+                    this.players.forEach((player, index) => {
+                        const playerItem = document.createElement('div');
+                        playerItem.className = 'visible-player-item';
+                        playerItem.innerHTML = `
+                            <div class="visible-player-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="visible-player-info">
+                                <div class="visible-player-name">${player.name}</div>
+                                <div class="visible-player-status">${player.isHost ? 'Host' : 'Player'}</div>
+                            </div>
+                        `;
+                        visiblePlayerListContainer.appendChild(playerItem);
+                    });
+                    
+                    console.log(`📱 Mobile: Updated player list with ${this.players.length} players`);
+                } else if (attempts < maxAttempts) {
+                    console.log(`📱 Mobile: Elements not found, retrying in 300ms...`);
+                    setTimeout(tryUpdate, 300);
+                } else {
+                    console.log('📱 Mobile: Max attempts reached, giving up');
+                }
+            };
+            
+            tryUpdate();
+        }
+    }
 }
 
 // Initialize the game when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     window.game = new TruthOrDareGame();
+    
+    // Mobile-specific initialization
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+        console.log('📱 Mobile device detected, initializing mobile optimizations');
+        
+        // Add mobile-specific event listeners
+        window.addEventListener('resize', () => {
+            if (window.game) {
+                window.game.refreshMobilePlayerList();
+            }
+        });
+        
+        // Refresh player list on mobile focus
+        window.addEventListener('focus', () => {
+            if (window.game) {
+                window.game.refreshMobilePlayerList();
+            }
+        });
+        
+        // Add mobile-specific touch events
+        document.addEventListener('touchstart', () => {
+            if (window.game) {
+                window.game.refreshMobilePlayerList();
+            }
+        });
+    }
     
     // Add global test function for chat badge
     window.testChatBadge = function() {
@@ -3857,6 +4156,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.flipCard = function() {
         if (window.game) {
             window.game.flipCard();
+        }
+    };
+    
+    // Add global mobile player list refresh function
+    window.refreshMobilePlayerList = function() {
+        if (window.game) {
+            window.game.forceMobilePlayerListUpdate();
         }
     };
 });

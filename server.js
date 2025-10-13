@@ -455,6 +455,20 @@ app.delete('/api/questions/dare/:index', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+
+// Add error handling for port conflicts
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} is already in use. Trying port ${PORT + 1}...`);
+    server.listen(PORT + 1, () => {
+      console.log(`Server running on port ${PORT + 1}`);
+      console.log(`Visit: http://localhost:${PORT + 1}`);
+    });
+  } else {
+    console.error('Server error:', err);
+  }
+});
+
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Visit: http://localhost:${PORT}`);

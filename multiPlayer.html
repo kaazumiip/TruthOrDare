@@ -10,7 +10,7 @@
         
         body {
             font-family: 'Fredoka', 'Comic Neue', cursive, sans-serif;
-            background: #F5F5DC;
+            background: #FEFCF8;
             background-attachment: fixed;
             overflow-x: hidden;
         }
@@ -115,7 +115,7 @@
         }
         
         .logo-image {
-            max-width: 450px;
+            max-width: 200px;
             width: 100%;
             height: auto;
             transition: all 0.4s ease;
@@ -145,17 +145,18 @@
         
         /* Game Room Styling */
         .game-header {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(20px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 25px;
+            padding: 2rem;
             margin-bottom: 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
         }
         
         .room-info {
@@ -165,86 +166,91 @@
         }
         
         .room-code-display {
-            font-size: 1.2rem;
-            font-weight: bold;
+            font-size: 1.4rem;
+            font-weight: 800;
             color: white;
-            background: rgba(220, 38, 38, 0.8);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
+            background: linear-gradient(135deg, #DC2626, #991B1B);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
             text-align: center;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+            letter-spacing: 1px;
         }
         
         .players-count {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            color: #333;
-            font-weight: 600;
+            gap: 0.75rem;
+            color: #2d3436;
+            font-weight: 700;
+            font-size: 1.1rem;
         }
         
         .game-controls {
             display: flex;
-            gap: 0.5rem;
+            gap: 1rem;
             flex-wrap: wrap;
+            align-items: center;
         }
         
         .btn {
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 25px;
-            font-weight: 600;
+            padding: 1rem 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
+            gap: 0.75rem;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: #2d3436;
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #DC2626, #991B1B);
-            color: white;
-            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+            background: linear-gradient(135deg, #DC2626, #991B1B) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4) !important;
         }
         
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.6);
+            transform: translateY(-3px) !important;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.6) !important;
         }
         
         .btn-questions {
-            background: linear-gradient(135deg, #D97706, #92400E);
-            color: white;
-            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+            background: rgba(255, 255, 255, 0.2);
+            color: #DC2626;
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);
         }
         
         .btn-voice {
-            background: linear-gradient(135deg, #059669, #047857);
-            color: white;
-            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+            background: rgba(255, 255, 255, 0.2);
+            color: #DC2626;
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.2);
         }
         
-        .btn-chat {
-            background: linear-gradient(135deg, #7C3AED, #5B21B6);
-            color: white;
-            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
-            position: relative;
-        }
         
         .btn-truth {
             background: linear-gradient(135deg, #DC2626, #991B1B);
             color: white;
-            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
-            font-size: 1.1rem;
-            padding: 1rem 2rem;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 1.2rem 2.5rem;
         }
         
         .btn-dare {
-            background: linear-gradient(135deg, #D97706, #92400E);
+            background: linear-gradient(135deg, #D97706, #B45309);
             color: white;
-            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
-            font-size: 1.1rem;
-            padding: 1rem 2rem;
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4);
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 1.2rem 2.5rem;
         }
         
         .btn-next {
@@ -276,14 +282,15 @@
         
         .current-player {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 3rem;
         }
         
         .current-player h3 {
-            color: #333;
-            font-size: 1.5rem;
-            font-weight: bold;
+            color: #2d3436;
+            font-size: 2rem;
+            font-weight: 800;
             margin-bottom: 1rem;
+            letter-spacing: 1px;
         }
         
         .card-container {
@@ -343,51 +350,121 @@
             display: none !important;
         }
         
-        .chat-panel, .voice-panel, .rules-panel {
+        .chat-panel, .voice-panel, .rules-panel, .questions-panel {
             position: fixed;
             right: 2rem;
             top: 50%;
             transform: translateY(-50%);
-            width: 300px;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 350px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
             z-index: 1000;
         }
         
-        .chat-header, .voice-header {
+        .chat-header, .voice-header, .questions-header {
             background: linear-gradient(135deg, #DC2626, #991B1B);
             color: white;
-            padding: 1rem;
-            border-radius: 15px 15px 0 0;
+            padding: 1.5rem;
+            border-radius: 25px 25px 0 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
         }
         
         .voice-icon.muted {
             color: #ef4444 !important;
         }
         
-        .chat-messages {
-            height: 200px;
+        .chat-messages, .questions-content {
+            height: 250px;
             overflow-y: auto;
-            padding: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .questions-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .questions-section h5 {
+            color: #333;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .question-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+        
+        .question-list {
+            max-height: 120px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+        
+        .question-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .question-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .question-text {
+            flex: 1;
+            margin-right: 0.5rem;
+        }
+        
+        .question-actions {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .questions-actions {
+            margin-top: 1rem;
+            text-align: center;
         }
         
         .chat-input {
             display: flex;
-            padding: 1rem;
-            border-top: 1px solid #eee;
+            padding: 1.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 25px 25px;
         }
         
         .chat-input input {
             flex: 1;
-            padding: 0.5rem;
-            border: 1px solid #ddd;
-            border-radius: 20px;
-            margin-right: 0.5rem;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(220, 38, 38, 0.2);
+            border-radius: 25px;
+            margin-right: 0.75rem;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
         }
         
         .btn-small {
@@ -402,30 +479,20 @@
         
         /* Enhanced Game Room Styling */
         .game-room-container {
-            background: linear-gradient(135deg, rgba(230, 211, 183, 0.6) 0%, rgba(240, 230, 210, 0.4) 50%, rgba(255, 248, 240, 0.3) 100%) !important;
+            background: rgba(255, 255, 255, 0.1) !important;
             backdrop-filter: blur(25px) !important;
-            border-radius: 35px !important;
+            border-radius: 0 !important;
             padding: 0 !important;
-            margin: 1rem auto !important;
-            max-width: 1000px !important;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            min-height: 100vh !important;
             border: none !important;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+            box-shadow: none !important;
             overflow: hidden !important;
             position: relative !important;
         }
         
-        .game-room-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
-            border-radius: 30px;
-            z-index: -1;
-            animation: gradientShift 8s ease-in-out infinite;
-        }
         
         @keyframes gradientShift {
             0%, 100% { opacity: 0.3; }
@@ -433,7 +500,7 @@
         }
         
         .game-room-header {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(240, 230, 210, 0.2) 100%) !important;
+            background: rgba(255, 255, 255, 0.2) !important;
             padding: 2rem !important;
             color: #2d3748 !important;
             display: flex !important;
@@ -447,17 +514,6 @@
             border-radius: 35px 35px 0 0 !important;
         }
         
-        .game-room-header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
-            border-radius: 20px 20px 0 0;
-            z-index: 0;
-        }
         
         .game-room-header > * {
             position: relative;
@@ -483,11 +539,11 @@
         }
         
         .host-room-code {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.9)) !important;
+            background: linear-gradient(135deg, #DC2626, #991B1B) !important;
             color: white !important;
             padding: 0.8rem 1.2rem !important;
-            border: 2px solid rgba(59, 130, 246, 0.5) !important;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3) !important;
+            border: 2px solid rgba(220, 38, 38, 0.5) !important;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3) !important;
             backdrop-filter: blur(10px) !important;
             transition: all 0.3s ease !important;
             border-radius: 15px !important;
@@ -495,8 +551,8 @@
         
         .host-room-code:hover {
             transform: translateY(-1px) !important;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4) !important;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(37, 99, 235, 1)) !important;
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4) !important;
+            background: linear-gradient(135deg, #991B1B, #7F1D1D) !important;
         }
         
         .room-code-info {
@@ -618,48 +674,238 @@
         
         /* Game Room Layout */
         .game-room-layout {
-            display: flex !important;
+            display: grid !important;
+            grid-template-columns: 350px 1fr 350px !important;
             gap: 2rem !important;
             padding: 2rem !important;
-            align-items: flex-start !important;
-            min-height: 60vh !important;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(240, 230, 210, 0.1) 100%) !important;
-            border-radius: 0 0 35px 35px !important;
+            min-height: 100vh !important;
+            background: rgba(250, 248, 243, 0.05) !important;
+            border-radius: 0 !important;
+            position: relative !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            width: 100% !important;
         }
         
         .main-game-area {
-            flex: 1 !important;
-            min-width: 0 !important;
-            padding: 2rem !important;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(240, 230, 210, 0.15) 100%) !important;
+            grid-column: 2 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 3.5rem 4rem !important;
+            background: rgba(255, 255, 255, 0.3) !important;
             border-radius: 25px !important;
-            border: none !important;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
-            backdrop-filter: blur(12px) !important;
+            border: 2px solid rgba(255, 255, 255, 0.4) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+            backdrop-filter: blur(25px) !important;
+            text-align: center !important;
+            position: relative !important;
+            z-index: 1 !important;
+            min-height: 500px !important;
         }
         
+        /* Left Sidebar - Players List */
+        .players-sidebar {
+            grid-column: 1 !important;
+            background: rgba(255, 255, 255, 0.3) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(255, 255, 255, 0.4) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+            backdrop-filter: blur(25px) !important;
+            padding: 2.5rem !important;
+            height: fit-content !important;
+            position: relative !important;
+            z-index: 1 !important;
+            min-height: 400px !important;
+        }
+
+        .players-sidebar h3 {
+            color: #2d3436 !important;
+            font-size: 1.4rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 0.5rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        .player-count-badge {
+            background: #DC2626 !important;
+            color: white !important;
+            border-radius: 50% !important;
+            width: 32px !important;
+            height: 32px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1rem !important;
+            font-weight: 800 !important;
+            margin-left: 0.5rem !important;
+        }
+
+        .players-sidebar p {
+            color: #636e72 !important;
+            font-size: 1rem !important;
+            margin-bottom: 2rem !important;
+            font-weight: 500 !important;
+        }
+
         .room-player-item {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem;
-            margin: 0.5rem 0;
-            background: linear-gradient(135deg, #F5F5DC 0%, #F0E68C 20%);
-            border-radius: 8px;
-            border: 1px solid rgba(245, 245, 220, 0.6);
-            transition: all 0.2s ease;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
             position: relative;
         }
         
         .room-player-item:hover {
             transform: translateX(5px);
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
-            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
         
         .room-player-item.host {
             background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
             border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        /* Right Sidebar - Chat */
+        .chat-sidebar {
+            grid-column: 3 !important;
+            background: rgba(255, 255, 255, 0.3) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(255, 255, 255, 0.4) !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+            backdrop-filter: blur(25px) !important;
+            padding: 2.5rem !important;
+            height: fit-content !important;
+            display: flex !important;
+            flex-direction: column !important;
+            position: relative !important;
+            z-index: 1 !important;
+            min-height: 400px !important;
+        }
+
+        .chat-sidebar h3 {
+            color: #2d3436 !important;
+            font-size: 1.4rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 0.5rem !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        .chat-sidebar p {
+            color: #636e72 !important;
+            font-size: 1rem !important;
+            margin-bottom: 2rem !important;
+            font-weight: 500 !important;
+        }
+
+        .chat-messages {
+            flex: 1 !important;
+            max-height: 400px !important;
+            overflow-y: auto !important;
+            margin-bottom: 1rem !important;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem !important;
+            padding: 0.75rem !important;
+            background: rgba(255, 255, 255, 0.4) !important;
+            border-radius: 15px !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .chat-message .username {
+            color: #DC2626 !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+        }
+
+        .chat-message .timestamp {
+            color: #636e72 !important;
+            font-size: 0.8rem !important;
+            margin-left: 0.5rem !important;
+        }
+
+        .chat-message .message {
+            color: #2d3436 !important;
+            font-size: 0.9rem !important;
+            margin-top: 0.5rem !important;
+        }
+
+        .chat-input-container {
+            display: flex !important;
+            gap: 0.5rem !important;
+            align-items: center !important;
+        }
+
+        .chat-input {
+            flex: 1 !important;
+            padding: 0.75rem !important;
+            border: 2px solid rgba(220, 38, 38, 0.2) !important;
+            border-radius: 25px !important;
+            background: rgba(255, 255, 255, 0.8) !important;
+            font-size: 0.9rem !important;
+        }
+
+        .chat-send-btn {
+            background: #DC2626 !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 50% !important;
+            width: 40px !important;
+            height: 40px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .chat-send-btn:hover {
+            background: #991B1B !important;
+            transform: scale(1.05) !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .game-room-layout {
+                grid-template-columns: 300px 1fr 300px !important;
+                gap: 1.5rem !important;
+                padding: 1.5rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-room-layout {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+                padding: 1rem !important;
+                min-height: 100vh !important;
+            }
+
+            .players-sidebar, .chat-sidebar {
+                grid-column: 1 !important;
+                order: 2 !important;
+                width: 100% !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .main-game-area {
+                grid-column: 1 !important;
+                order: 1 !important;
+                margin-bottom: 1rem !important;
+                width: 100% !important;
+            }
         }
         
         .room-player-avatar {
@@ -859,33 +1105,6 @@
         }
         
         /* Enhanced Game Area Styling */
-        .main-game-area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-            padding: 2rem;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
-            border-radius: 25px;
-            backdrop-filter: blur(15px);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .main-game-area::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
-            border-radius: 25px;
-            z-index: -1;
-            animation: gradientShift 8s ease-in-out infinite;
-        }
         
         @keyframes gradientShift {
             0%, 100% { opacity: 0.3; }
@@ -922,32 +1141,33 @@
         .current-player-section {
             display: flex;
             align-items: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
-            border-radius: 20px;
-            border: 1px solid rgba(59, 130, 246, 0.2);
+            gap: 3rem;
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(153, 27, 27, 0.1));
+            border-radius: 25px;
+            border: 2px solid rgba(220, 38, 38, 0.2);
             transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
         
         .current-player-section:hover {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(153, 27, 27, 0.15));
             transform: translateY(-2px);
         }
         
         .current-player-avatar {
-            width: 90px;
-            height: 90px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            background: linear-gradient(135deg, #DC2626, #991B1B);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.2rem;
-            font-weight: bold;
-            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+            font-size: 2.5rem;
+            font-weight: 800;
+            box-shadow: 0 12px 30px rgba(220, 38, 38, 0.4);
             position: relative;
             animation: float 3s ease-in-out infinite;
             transition: all 0.3s ease;
@@ -955,7 +1175,7 @@
         
         .current-player-avatar:hover {
             transform: scale(1.1);
-            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+            box-shadow: 0 15px 40px rgba(220, 38, 38, 0.5);
         }
         
         .current-player-avatar::after {
@@ -1194,23 +1414,25 @@
         
         .challenge-buttons {
             display: flex;
-            gap: 2rem;
+            gap: 3rem;
             justify-content: center;
             flex-wrap: wrap;
+            margin: 2rem 0;
         }
         
         .challenge-btn {
-            padding: 1.8rem 3.5rem;
+            padding: 2.5rem 4rem;
             border: none;
-            border-radius: 20px;
-            font-size: 1.3rem;
-            font-weight: bold;
+            border-radius: 25px;
+            font-size: 1.5rem;
+            font-weight: 800;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
             position: relative;
             overflow: hidden;
             border: 2px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
         }
         
         .challenge-btn::before {
@@ -1238,12 +1460,12 @@
         }
         
         .truth-btn {
-            background: linear-gradient(135deg, #10b981, #059669);
+            background: linear-gradient(135deg, #DC2626, #991B1B);
             color: white;
         }
         
         .dare-btn {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
+            background: linear-gradient(135deg, #D97706, #B45309);
             color: white;
         }
         
@@ -1488,16 +1710,6 @@
             flex-wrap: wrap;
         }
         
-        /* Discord-like Player List */
-        .players-sidebar {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            border-radius: 15px;
-            padding: 1rem;
-            margin: 1rem;
-            min-width: 250px;
-            max-width: 300px;
-        }
         
         .players-header {
             display: flex;
@@ -1941,15 +2153,6 @@
             gap: 8px;
         }
         
-        .btn-primary {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
-        }
         
         /* Question Preview */
         .question-preview {
@@ -2041,23 +2244,27 @@
         }
         
         .btn-danger {
-            background: linear-gradient(45deg, #e74c3c, #c0392b);
-            color: white;
+            background: linear-gradient(135deg, #DC2626, #991B1B) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4) !important;
         }
         
         .btn-secondary {
-            background: linear-gradient(45deg, #6c757d, #5a6268);
-            color: white;
+            background: linear-gradient(135deg, #DC2626, #991B1B) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4) !important;
         }
         
         .btn-warning {
-            background: linear-gradient(45deg, #f39c12, #e67e22);
-            color: white;
+            background: linear-gradient(135deg, #D97706, #B45309) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4) !important;
         }
         
         .btn-info {
-            background: linear-gradient(45deg, #17a2b8, #138496);
-            color: white;
+            background: linear-gradient(135deg, #DC2626, #991B1B) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4) !important;
         }
         
         /* Questions List */
@@ -3145,7 +3352,7 @@
                 justify-content: center;
             }
             
-            .chat-panel, .voice-panel, .rules-panel {
+            .chat-panel, .voice-panel, .rules-panel, .questions-panel {
                 position: fixed;
                 top: 0;
                 left: 0;
@@ -3194,29 +3401,15 @@
             }
             
             .game-room-container {
-                margin: 0.25rem !important;
-                border-radius: 10px !important;
-                width: calc(100% - 0.5rem) !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
                 min-height: 100vh !important;
-            }
-            
-            .game-room-layout {
-                flex-direction: column !important;
-                gap: 1rem !important;
-                padding: 0.5rem !important;
-            }
-            
-            .visible-player-list {
-                min-width: 100% !important;
+                width: 100% !important;
                 max-width: 100% !important;
-                margin: 0.5rem 0 !important;
-                max-height: 40vh !important;
             }
             
-            .main-game-area {
-                flex: 1 1 auto !important;
-                min-width: 100% !important;
-            }
+            
+            
             
             .game-room-header {
                 padding: 0.75rem !important;
@@ -3259,14 +3452,6 @@
                 min-width: 80px !important;
             }
             
-            .players-sidebar {
-                width: 100% !important;
-                margin-bottom: 0.75rem !important;
-                max-width: none !important;
-                background: rgba(255, 255, 255, 0.9) !important;
-                border-radius: 10px !important;
-                padding: 0.75rem !important;
-            }
             
             .players-header {
                 font-size: 0.9rem !important;
@@ -3319,10 +3504,6 @@
                 font-size: 0.7rem !important;
             }
             
-            .main-game-area {
-                padding: 1rem !important;
-                gap: 1rem !important;
-            }
             
             .game-status {
                 padding: 1rem !important;
@@ -3384,7 +3565,7 @@
                 font-size: 0.8rem !important;
             }
             
-            .chat-panel, .voice-panel, .rules-panel {
+            .chat-panel, .voice-panel, .rules-panel, .questions-panel {
                 position: fixed !important;
                 top: 0 !important;
                 left: 0 !important;
@@ -3423,34 +3604,16 @@
         }
 
         @media (min-width: 481px) and (max-width: 768px) {
-            .container {
-                padding: 10px !important;
-                max-width: 100% !important;
-            }
             
             .game-room-container {
-                margin: 0.5rem !important;
-                border-radius: 15px !important;
-                width: calc(100% - 1rem) !important;
-            }
-            
-            .game-room-layout {
-                flex-direction: column !important;
-                gap: 1.2rem !important;
-                padding: 0.75rem !important;
-            }
-            
-            .visible-player-list {
-                min-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                width: 100% !important;
                 max-width: 100% !important;
-                margin: 0.75rem 0 !important;
-                max-height: 45vh !important;
             }
             
-            .main-game-area {
-                flex: 1 1 auto !important;
-                min-width: 100% !important;
-            }
+            
+            
             
             .game-room-header {
                 flex-direction: column !important;
@@ -3480,13 +3643,6 @@
                 margin-top: 0.75rem !important;
             }
             
-            .players-sidebar {
-                width: 100% !important;
-                margin-bottom: 1rem !important;
-                background: rgba(255, 255, 255, 0.9) !important;
-                border-radius: 15px !important;
-                padding: 1rem !important;
-            }
             
             .players-header {
                 font-size: 1rem !important;
@@ -3532,7 +3688,7 @@
                 min-width: 100px !important;
             }
             
-            .chat-panel, .voice-panel, .rules-panel {
+            .chat-panel, .voice-panel, .rules-panel, .questions-panel {
                 width: 90% !important;
                 max-width: 500px !important;
                 left: 50% !important;
@@ -3541,22 +3697,14 @@
         }
 
         @media (min-width: 769px) and (max-width: 1024px) {
-            .container {
-                padding: 15px !important;
-                max-width: 100% !important;
-            }
             
             .game-room-container {
-                max-width: 900px !important;
-                margin: 0 auto !important;
-                border-radius: 20px !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                width: 100% !important;
             }
             
-            .game-room-layout {
-                flex-direction: row !important;
-                gap: 1.5rem !important;
-                padding: 1rem !important;
-            }
             
             .visible-player-list {
                 min-width: 280px !important;
@@ -3565,10 +3713,6 @@
                 max-height: 70vh !important;
             }
             
-            .main-game-area {
-                flex: 1 1 500px !important;
-                min-width: 400px !important;
-            }
             
             .game-room-header {
                 padding: 1.5rem !important;
@@ -3593,12 +3737,6 @@
                 margin-top: 1rem !important;
             }
             
-            .players-sidebar {
-                width: 250px !important;
-                background: rgba(255, 255, 255, 0.9) !important;
-                border-radius: 15px !important;
-                padding: 1rem !important;
-            }
             
             .players-header {
                 font-size: 1.1rem !important;
@@ -3645,15 +3783,12 @@
         }
 
         @media (min-width: 1025px) {
-            .container {
-                padding: 20px !important;
-                max-width: 100% !important;
-            }
             
             .game-room-container {
-                max-width: 1200px !important;
-                margin: 0 auto !important;
-                border-radius: 25px !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                width: 100% !important;
             }
             
             .game-room-header {
@@ -3679,12 +3814,6 @@
                 margin-top: 1.2rem !important;
             }
             
-            .players-sidebar {
-                width: 300px !important;
-                background: rgba(255, 255, 255, 0.9) !important;
-                border-radius: 20px !important;
-                padding: 1.5rem !important;
-            }
             
             .players-header {
                 font-size: 1.2rem !important;
@@ -3746,9 +3875,6 @@
                 padding: 12px;
             }
             
-            .players-sidebar {
-                width: 200px;
-            }
         }
 
         /* High DPI displays */
@@ -3784,15 +3910,12 @@
 
         /* Large screens */
         @media (min-width: 1440px) {
-            .container {
-                padding: 25px !important;
-                max-width: 100% !important;
-            }
             
             .game-room-container {
-                max-width: 1400px !important;
-                margin: 0 auto !important;
-                border-radius: 30px !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                width: 100% !important;
             }
             
             .game-room-header {
@@ -3813,10 +3936,6 @@
                 padding: 1rem 2rem !important;
             }
             
-            .main-game-area {
-                padding: 3rem !important;
-                gap: 3rem !important;
-            }
             
             .game-status {
                 padding: 3rem !important;
@@ -3855,12 +3974,6 @@
                 margin-top: 1.5rem !important;
             }
             
-            .players-sidebar {
-                width: 350px !important;
-                background: rgba(255, 255, 255, 0.9) !important;
-                border-radius: 25px !important;
-                padding: 2rem !important;
-            }
             
             .players-header {
                 font-size: 1.3rem !important;
@@ -3908,15 +4021,12 @@
         
         /* Ultra-wide screens */
         @media (min-width: 1920px) {
-            .container {
-                padding: 30px !important;
-                max-width: 100% !important;
-            }
             
             .game-room-container {
-                max-width: 1600px !important;
-                margin: 0 auto !important;
-                border-radius: 35px !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                width: 100% !important;
             }
             
             .game-room-header {
@@ -3942,12 +4052,6 @@
                 margin-top: 2rem !important;
             }
             
-            .players-sidebar {
-                width: 400px !important;
-                background: rgba(255, 255, 255, 0.9) !important;
-                border-radius: 30px !important;
-                padding: 2.5rem !important;
-            }
             
             .players-header {
                 font-size: 1.4rem !important;
@@ -4090,7 +4194,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body class="min-h-screen">
-    <div class="container mx-auto px-4 py-8">
+    <div class="w-full">
         <!-- Landing Page -->
         <div id="landingPage" class="page active relative">
             <!-- Bubble decorations -->
@@ -4111,7 +4215,7 @@
                         <div class="logo">
                             <img src="jokHmorng-logo.png" alt="Chok Hmong Logo" class="logo-image">
                         </div>
-                        <p class="text-lg text-white font-medium mt-4">Multiplayer Edition</p>
+                        <p class="text-lg text-gray-800 font-medium mt-4"><span class="text-black">Multiplayer</span> <span class="text-red-600">Edition</span></p>
                     </div>
                     
                     <!-- Language Toggle Button -->
@@ -4135,6 +4239,7 @@
                                 <div class="text-3xl font-bold">Create Room</div>
                                 <div class="text-lg opacity-90">Host a game</div>
                             </div>
+
                         </div>
                     </button>
                     <button id="joinByQRBtn" class="modern-button bg-gradient-to-r from-purple-600 to-purple-800 text-white px-10 py-8 text-2xl font-bold group">
@@ -4305,6 +4410,7 @@
                                     <p>Drop QR code image here</p>
                                 </div>
                             </div>
+                            <!-- Video element will be dynamically inserted here -->
                         </div>
                         
                         <div class="qr-scanner-actions">
@@ -4384,10 +4490,6 @@
                             <i class="fas fa-microphone"></i>
                             Voice
                         </button>
-                        <button id="chatToggleBtn" class="btn btn-chat">
-                            <i class="fas fa-comments"></i>
-                            Chat
-                        </button>
                         <button id="rulesToggleBtn" class="btn btn-rules">
                             <i class="fas fa-book"></i>
                             Rules
@@ -4398,12 +4500,9 @@
                 <div class="game-room-layout">
                     <!-- Enhanced Player List for All Players -->
                     <div id="visiblePlayerList" class="visible-player-list players-sidebar">
-                        <div class="player-list-header">
-                            <i class="fas fa-users"></i>
-                            <span>Players in Room</span>
-                            <span class="player-count-badge" id="visiblePlayerCount">0</span>
-                            <div class="join-notifications" id="joinNotifications"></div>
-                        </div>
+                        <h3>PLAYERS IN ROOM <span class="player-count-badge" id="visiblePlayerCount">0</span></h3>
+                        <p>Players currently in the game room</p>
+                        <div class="join-notifications" id="joinNotifications"></div>
                         <div class="player-list-container" id="visiblePlayerListContainer">
                             <!-- Players will be dynamically added here -->
                         </div>
@@ -4480,19 +4579,19 @@
                         
                         <!-- Challenge Selection -->
                         <div class="challenge-selection" id="challengeSelection" style="display: none;">
-                            <h3>Choose Your Challenge</h3>
+                            <h2>Choose Your Challenge</h2>
                             <div class="challenge-buttons">
                                 <button id="truthBtn" class="challenge-btn truth-btn">
                                     <div class="btn-icon">💭</div>
                                     <div class="btn-text">
-                                        <div class="btn-title">Truth</div>
+                                        <div class="btn-title">TRUTH</div>
                                         <div class="btn-subtitle">Answer a question honestly</div>
                                     </div>
                                 </button>
                                 <button id="dareBtn" class="challenge-btn dare-btn">
                                     <div class="btn-icon">🔥</div>
                                     <div class="btn-text">
-                                        <div class="btn-title">Dare</div>
+                                        <div class="btn-title">DARE</div>
                                         <div class="btn-subtitle">Complete a challenge</div>
                                     </div>
                                 </button>
@@ -4515,6 +4614,22 @@
                     </button>
                 </div>
             </div>
+                    
+                    <!-- Right Sidebar - Chat -->
+                    <div class="chat-sidebar">
+                        <h3>ROOM CHAT</h3>
+                        <p>Chat with other players in the room</p>
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Chat messages will be added here -->
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Type a message...">
+                            <button class="chat-send-btn" id="sendMessageBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
             <!-- Chat Panel -->
             <div id="chatPanel" class="chat-panel hidden">
@@ -4618,6 +4733,50 @@
                         <button id="resetRulesBtn" class="btn btn-secondary">
                             <i class="fas fa-undo"></i>
                             Reset to Default
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Panel -->
+            <div id="questionsPanel" class="questions-panel hidden">
+                <div class="questions-header">
+                    <h4>Question Settings</h4>
+                    <button id="closeQuestionsBtn" class="btn btn-small">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="questions-content">
+                    <div class="questions-section">
+                        <h5><i class="fas fa-lightbulb"></i> Truth Questions</h5>
+                        <div class="question-stats">
+                            <span>Total: <span id="truthCount">0</span></span>
+                            <button id="addTruthBtn" class="btn btn-small btn-primary">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div class="question-list" id="truthQuestionsList">
+                            <!-- Truth questions will be listed here -->
+                        </div>
+                    </div>
+                    
+                    <div class="questions-section">
+                        <h5><i class="fas fa-fire"></i> Dare Challenges</h5>
+                        <div class="question-stats">
+                            <span>Total: <span id="dareCount">0</span></span>
+                            <button id="addDareBtn" class="btn btn-small btn-primary">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div class="question-list" id="dareQuestionsList">
+                            <!-- Dare questions will be listed here -->
+                        </div>
+                    </div>
+                    
+                    <div class="questions-actions">
+                        <button id="clearAllBtn" class="btn btn-danger">
+                            <i class="fas fa-trash"></i>
+                            Clear All
                         </button>
                     </div>
                 </div>
@@ -4777,4 +4936,5 @@
     <script src="script.js"></script>
 </body>
 </html>
+
 
