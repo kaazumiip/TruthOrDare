@@ -4239,25 +4239,17 @@
                                 <div class="text-3xl font-bold">Create Room</div>
                                 <div class="text-lg opacity-90">Host a game</div>
                             </div>
-
                         </div>
                     </button>
-                    <button id="joinByQRBtn" class="modern-button bg-gradient-to-r from-purple-600 to-purple-800 text-white px-10 py-8 text-2xl font-bold group">
+                    
+                    <button id="joinRoomBtn" class="modern-button bg-gradient-to-r from-green-600 to-green-800 text-white px-10 py-8 text-2xl font-bold group">
                         <div class="flex items-center justify-center gap-4">
-                            <span class="text-4xl">📱</span>
+                            <span class="text-4xl">🎮</span>
                             <div class="text-left">
                                 <div class="text-3xl font-bold">Join Game</div>
-                                <div class="text-lg opacity-90">With Code</div>
+                                <div class="text-lg opacity-90">Enter Room Code</div>
                             </div>
                         </div>
-                    </button>
-                </div>
-                
-                <!-- Manual join option (smaller, secondary) -->
-                <div class="mt-8 text-center">
-                    <button id="joinRoomBtn" class="text-white text-lg underline hover:text-yellow-200 transition-colors">
-                        <i class="fas fa-keyboard mr-2"></i>
-                        Or enter room code manually
                     </button>
                 </div>
             </div>
@@ -4304,12 +4296,6 @@
                             <button id="shareRoomBtn" class="btn-share">
                                 <i class="fas fa-share"></i> Share Room
                             </button>
-                        <button id="qrCodeBtn" class="btn-share">
-                            <i class="fas fa-qrcode"></i> QR Code
-                        </button>
-                        <button id="testQRBtn" class="btn-share" style="background: #ff6b6b;">
-                            <i class="fas fa-bug"></i> Test QR
-                        </button>
                         </div>
                     </div>
 
@@ -4354,7 +4340,7 @@
         <div id="joinRoomPage" class="page">
             <div class="room-entry-container">
                 <div class="room-entry-header">
-                    <h2><i class="fas fa-sign-in-alt"></i> Join Room</h2>
+                    <h2><i class="fas fa-keyboard"></i> Join Room</h2>
                     <p>Enter the room code to join an existing game!</p>
                 </div>
 
@@ -4381,77 +4367,6 @@
             </div>
         </div>
 
-        <!-- Join by QR Page -->
-        <div id="joinByQRPage" class="page">
-            <div class="room-entry-container">
-                <div class="room-entry-header">
-                    <h2><i class="fas fa-qrcode"></i> Join Room</h2>
-                    <p>Scan the QR code from the host to join instantly!</p>
-                </div>
-
-                <div class="qr-scanner-container">
-                    <div class="qr-scanner-box">
-                        <div class="qr-scanner-header">
-                            <h3>Scan QR Code</h3>
-                            <p>Ask the host to show their QR code, then point your camera at it</p>
-                        </div>
-                        
-                        <div class="qr-scanner-area" id="qrDropZone">
-                            <div class="qr-scanner-placeholder" id="qrPlaceholder">
-                                <div class="qr-scanner-icon">
-                                    <i class="fas fa-qrcode"></i>
-                                </div>
-                                <p class="qr-scanner-text">Camera access required</p>
-                                <p class="qr-scanner-subtext">Allow camera permission to scan QR codes</p>
-                            </div>
-                            <div class="qr-drop-overlay" id="qrDropOverlay" style="display: none;">
-                                <div class="qr-drop-content">
-                                    <i class="fas fa-cloud-upload-alt"></i>
-                                    <p>Drop QR code image here</p>
-                                </div>
-                            </div>
-                            <!-- Video element will be dynamically inserted here -->
-                        </div>
-                        
-                        <div class="qr-scanner-actions">
-                            <button id="startQRScannerBtn" class="btn-primary">
-                                <i class="fas fa-camera"></i> Start Scanner
-                            </button>
-                            <button id="stopQRScannerBtn" class="btn-secondary" style="display: none;">
-                                <i class="fas fa-stop"></i> Stop Scanner
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="qr-manual-entry">
-                        <div class="divider">
-                            <span>Can't scan? Enter code manually</span>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">Room Code</label>
-                            <input type="text" id="manualRoomCodeInput" placeholder="Enter 6-digit room code" maxlength="6" class="form-input" style="text-transform: uppercase; text-align: center; font-size: 1.2rem; letter-spacing: 0.2em;">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label">Your Name</label>
-                            <input type="text" id="qrPlayerName" placeholder="Enter your name" maxlength="20" class="form-input">
-                        </div>
-                        
-                        <button id="joinWithManualCodeBtn" class="btn-submit">
-                            <i class="fas fa-sign-in-alt"></i> Join Room
-                        </button>
-                    </div>
-                </div>
-
-                <div class="back-button">
-                    <button id="backToLandingBtn3" class="btn-back">
-                        <i class="fas fa-arrow-left"></i>
-                        Back to Menu
-                    </button>
-                </div>
-            </div>
-        </div>
 
         <!-- Game Room Page -->
         <div id="gameRoomPage" class="page">
@@ -4931,8 +4846,6 @@
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" onerror="console.warn('Failed to load jsQR from CDN')"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" onerror="console.warn('Failed to load QRCode from CDN')"></script>
     <script src="script.js"></script>
 </body>
 </html>

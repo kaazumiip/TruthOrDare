@@ -13,6 +13,8 @@ class TruthOrDareGame {
         this.chatEnabled = false;
         this.mediaStream = null;
         this.questions = { truth: [], dare: [] };
+        this.truthQuestions = [];
+        this.dareQuestions = [];
         this.sounds = {};
         this.peerConnections = {};
         this.localStream = null;
@@ -44,14 +46,25 @@ class TruthOrDareGame {
         this.initializeSocketListeners();
         this.loadQuestions();
         this.createNotificationContainer();
-        this.initializeSounds();
+        
+        // Add global click listener to resume audio context on first user interaction
+        document.body.addEventListener('click', () => {
+            this.userHasInteracted = true;
+            if (this.audioContext && this.audioContext.state === 'suspended') {
+                this.audioContext.resume().then(() => {
+                    console.log('Audio context resumed on user interaction');
+                }).catch((error) => {
+                    console.log('Audio context resume failed:', error);
+                });
+            }
+        }, { once: true });
         this.notifications = [];
         this.soundEnabled = true;
         this.unreadMessages = 0;
         this.chatBatchTimer = null;
         this.pendingChatMessages = [];
         this.isKhmerMode = false;
-        this.checkLibraries();
+        this.userHasInteracted = false;
         
         // Check for room parameter in URL for auto-join
         this.checkForRoomParameter();
@@ -148,18 +161,6 @@ class TruthOrDareGame {
         };
     }
     
-    checkLibraries() {
-        console.log('Checking library availability...');
-        console.log('jsQR available:', typeof jsQR !== 'undefined');
-        console.log('QRCode available:', typeof QRCode !== 'undefined');
-        
-        if (typeof QRCode === 'undefined') {
-            console.warn('QRCode library not loaded - QR generation will use fallback');
-        }
-        if (typeof jsQR === 'undefined') {
-            console.warn('jsQR library not loaded - QR scanning will not work');
-        }
-    }
     
     // Batch notification system for chat
     addChatMessageToBatch(message, sender) {
@@ -438,15 +439,7 @@ class TruthOrDareGame {
         document.getElementById('startGameBtn').addEventListener('click', () => this.startGame());
         document.getElementById('copyCodeBtn').addEventListener('click', () => this.copyRoomCode());
         document.getElementById('shareRoomBtn').addEventListener('click', () => this.shareRoom());
-        document.getElementById('qrCodeBtn').addEventListener('click', () => this.showQRCode());
-        document.getElementById('testQRBtn').addEventListener('click', () => this.testQRCode());
         
-        // Join by QR button
-        document.getElementById('joinByQRBtn').addEventListener('click', () => this.showJoinByQR());
-        document.getElementById('backToLandingBtn3').addEventListener('click', () => this.showLanding());
-        document.getElementById('startQRScannerBtn').addEventListener('click', () => this.startQRScanner());
-        document.getElementById('stopQRScannerBtn').addEventListener('click', () => this.stopQRScanner());
-        document.getElementById('joinWithManualCodeBtn').addEventListener('click', () => this.joinWithManualCode());
         document.getElementById('backToLandingBtn').addEventListener('click', () => this.showLanding());
         document.getElementById('hostName').addEventListener('input', (e) => this.updateHostName(e.target.value));
         
@@ -462,7 +455,6 @@ class TruthOrDareGame {
         document.getElementById('dareBtn').addEventListener('click', () => this.selectDare());
         document.getElementById('nextPlayerBtn').addEventListener('click', () => this.nextPlayer());
         document.getElementById('voiceToggleBtn').addEventListener('click', () => this.toggleVoice());
-        document.getElementById('chatToggleBtn').addEventListener('click', () => this.toggleChat());
         document.getElementById('closeChatBtn').addEventListener('click', () => this.toggleChat());
         document.getElementById('closeVoiceBtn').addEventListener('click', () => this.toggleVoice());
         document.getElementById('sendMessageBtn').addEventListener('click', () => this.sendMessage());
@@ -586,20 +578,37 @@ class TruthOrDareGame {
     }
     
     initializeSocketListeners() {
+        // Connection events
+        this.socket.on('connect', () => {
+            console.log('✅ Connected to server');
+            this.showNotification('Connected to server', 'success', 2000);
+        });
+        
+        this.socket.on('disconnect', () => {
+            console.log('❌ Disconnected from server');
+            this.showNotification('Disconnected from server', 'error', 3000);
+        });
+        
+        this.socket.on('connect_error', (error) => {
+            console.error('Connection error:', error);
+            this.showNotification('Connection error: ' + error.message, 'error', 5000);
+        });
+        
         // Room events
         this.socket.on('room-created', (data) => {
+            console.log('🏠 Room-created event received:', data);
             this.roomCode = data.roomCode;
             this.playerName = data.playerName;
             this.isHost = true;
             this.players = [{ id: this.socket.id, name: data.playerName, isHost: true }];
+            console.log('🏠 Players array set to:', this.players);
             this.updatePlayersList();
             this.updateVisiblePlayerList();
             this.updateRoomPlayersList();
             this.updateGameDisplay();
             
-            // Show the room created step
-            document.getElementById('hostNameStep').style.display = 'none';
-            document.getElementById('roomCreatedStep').style.display = 'block';
+            // Navigate to game room page
+            this.showGameRoom();
             
             // Update room code display
             document.getElementById('roomCode').textContent = data.roomCode;
@@ -623,6 +632,7 @@ class TruthOrDareGame {
         });
         
         this.socket.on('room-joined', (data) => {
+            console.log('🎉 ROOM-JOINED EVENT RECEIVED!');
             console.log('Successfully joined room:', data.roomCode);
             console.log('Players in room:', data.players);
             this.roomCode = data.roomCode;
@@ -630,6 +640,9 @@ class TruthOrDareGame {
             this.isHost = data.players.find(p => p.id === this.socket.id)?.isHost || false;
             this.updatePlayersList();
             this.updateGameDisplay();
+            
+            // Navigate to game room page
+            this.showGameRoom();
             
             this.hideLoadingOverlay();
             this.setButtonLoading('joinGameBtn', false);
@@ -865,8 +878,11 @@ class TruthOrDareGame {
     
     // Page Navigation
     showPage(pageId) {
+        console.log('📄 showPage() called with pageId:', pageId);
         const currentPage = document.querySelector('.page.active');
         const newPage = document.getElementById(pageId);
+        
+        console.log('📄 Current page:', currentPage?.id, 'New page:', newPage?.id);
         
         if (currentPage && currentPage !== newPage) {
             // Add exit animation
@@ -913,6 +929,7 @@ class TruthOrDareGame {
     }
     
     showGameRoom() {
+        console.log('🏠 showGameRoom() called - navigating to game room page');
         this.showPage('gameRoomPage');
         this.updateGameDisplay();
         this.updateRoomStatus();
@@ -936,6 +953,8 @@ class TruthOrDareGame {
         }
         
         this.playerName = playerName;
+        console.log('🚀 Emitting create-room event with playerName:', playerName);
+        console.log('🚀 Socket connected:', this.socket.connected);
         this.socket.emit('create-room', { playerName });
         
         // Show loading state
@@ -945,32 +964,29 @@ class TruthOrDareGame {
     }
     
     joinGame() {
-        const roomCodeInput = document.getElementById('roomCodeInput');
-        const playerNameInput = document.getElementById('playerName');
-        const roomCode = roomCodeInput.value.trim().toUpperCase();
-        const playerName = playerNameInput.value.trim();
+        console.log('🎮 Join Game button clicked!');
+        const roomCode = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+        const playerName = document.getElementById('playerName').value.trim();
         
         console.log('Attempting to join room:', roomCode);
         console.log('Player name:', playerName);
         
-        let hasError = false;
-        
-        if (!this.validateInput(roomCodeInput, 'roomCode')) {
-            hasError = true;
-        }
-        
-        if (!this.validateInput(playerNameInput, 'name')) {
-            hasError = true;
-        }
-        
-        if (hasError) {
-            this.showNotification('Please check your inputs', 'error');
+        if (!roomCode || roomCode.length !== 6) {
+            this.showNotification('Please enter a valid 6-digit room code', 'error');
             return;
         }
         
+        if (!playerName) {
+            this.showNotification('Please enter your name', 'error');
+            return;
+        }
+        
+        this.playerName = playerName;
         this.setButtonLoading('joinGameBtn', true);
         this.showLoadingOverlay('Joining room...');
         
+        console.log('🚀 Emitting join-room event with roomCode:', roomCode, 'playerName:', playerName);
+        console.log('🚀 Socket connected:', this.socket.connected);
         this.socket.emit('join-room', { roomCode, playerName });
     }
     
@@ -1105,21 +1121,6 @@ class TruthOrDareGame {
         document.body.appendChild(modal);
     }
     
-    showQRCode() {
-        const roomCode = document.getElementById('roomCode').textContent;
-        const shareUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
-        
-        console.log('Generating QR code for:', shareUrl);
-        this.showStandardQRCode(shareUrl, roomCode);
-    }
-    
-    downloadQRCode(canvas, roomCode) {
-        const link = document.createElement('a');
-        link.download = `truth-or-dare-room-${roomCode}.png`;
-        link.href = canvas.toDataURL();
-        link.click();
-        this.showNotification('QR code downloaded!', 'success');
-    }
     
     checkForRoomParameter() {
         const urlParams = new URLSearchParams(window.location.search);
@@ -1134,11 +1135,6 @@ class TruthOrDareGame {
     }
     
     
-    testQRCode() {
-        console.log('Testing standard QR code generation...');
-        this.showNotification('Using standard QR code generator', 'info');
-        this.showStandardQRCode('https://example.com', 'TEST');
-    }
     
     showTextQRCode(shareUrl, roomCode) {
         console.log('Using text-based QR code fallback');
@@ -1951,6 +1947,8 @@ class TruthOrDareGame {
             visiblePlayerCount: !!visiblePlayerCount,
             isHost: this.isHost,
             playersCount: this.players.length,
+            players: this.players,
+            roomCode: this.roomCode,
             isMobile: isMobile,
             userAgent: navigator.userAgent.substring(0, 50) + '...'
         });
@@ -2200,26 +2198,8 @@ class TruthOrDareGame {
     }
     
     playJoinSound() {
-        // Simple sound effect for player join (if audio context is available)
-        try {
-            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = audioContext.createOscillator();
-            const gainNode = audioContext.createGain();
-            
-            oscillator.connect(gainNode);
-            gainNode.connect(audioContext.destination);
-            
-            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
-            oscillator.frequency.exponentialRampToValueAtTime(1200, audioContext.currentTime + 0.1);
-            
-            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
-            
-            oscillator.start(audioContext.currentTime);
-            oscillator.stop(audioContext.currentTime + 0.3);
-        } catch (error) {
-            console.log('Audio not supported or blocked');
-        }
+        // Use the same safe sound playing pattern
+        this.playSound(800, 300, 'sine');
     }
     
     updateRoomStatus() {
@@ -3481,10 +3461,16 @@ class TruthOrDareGame {
     async loadQuestions() {
         try {
             const response = await fetch('/api/questions');
-            this.questions = await response.json();
+            const questionsData = await response.json();
+            this.truthQuestions = questionsData.truth || [];
+            this.dareQuestions = questionsData.dare || [];
             this.updateQuestionsDisplay();
         } catch (error) {
             console.error('Error loading questions:', error);
+            // Initialize with empty arrays if API fails
+            this.truthQuestions = [];
+            this.dareQuestions = [];
+            this.updateQuestionsDisplay();
         }
     }
     
@@ -3833,31 +3819,64 @@ class TruthOrDareGame {
     
     // Sound System
     initializeSounds() {
-        // Create audio context for sound effects
-        try {
-            this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        } catch (e) {
-            console.log('Web Audio API not supported');
-        }
+        // Don't create audio context immediately - wait for user interaction
+        console.log('Audio system ready (will initialize on first user interaction)');
     }
     
     playSound(frequency = 440, duration = 200, type = 'sine') {
-        if (!this.audioContext) return;
+        // Don't play sounds until user has interacted
+        if (!this.userHasInteracted) {
+            console.log('Skipping sound - user has not interacted yet');
+            return;
+        }
         
-        const oscillator = this.audioContext.createOscillator();
-        const gainNode = this.audioContext.createGain();
+        // Initialize audio context on first use (after user interaction)
+        if (!this.audioContext) {
+            try {
+                this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.log('Web Audio API not supported');
+                return;
+            }
+        }
         
-        oscillator.connect(gainNode);
-        gainNode.connect(this.audioContext.destination);
+        // Resume audio context if it's suspended
+        if (this.audioContext.state === 'suspended') {
+            this.audioContext.resume().then(() => {
+                this.createAndPlaySound(frequency, duration, type);
+            }).catch((error) => {
+                console.log('Audio context resume failed:', error);
+            });
+        } else {
+            this.createAndPlaySound(frequency, duration, type);
+        }
+    }
+    
+    createAndPlaySound(frequency, duration, type) {
+        // Double-check that audio context is running before creating sounds
+        if (!this.audioContext || this.audioContext.state !== 'running') {
+            console.log('Audio context not ready, skipping sound');
+            return;
+        }
         
-        oscillator.frequency.value = frequency;
-        oscillator.type = type;
-        
-        gainNode.gain.setValueAtTime(0.1, this.audioContext.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + duration / 1000);
-        
-        oscillator.start(this.audioContext.currentTime);
-        oscillator.stop(this.audioContext.currentTime + duration / 1000);
+        try {
+            const oscillator = this.audioContext.createOscillator();
+            const gainNode = this.audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(this.audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            
+            gainNode.gain.setValueAtTime(0.1, this.audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + duration / 1000);
+            
+            oscillator.start(this.audioContext.currentTime);
+            oscillator.stop(this.audioContext.currentTime + duration / 1000);
+        } catch (error) {
+            console.log('Sound creation failed:', error);
+        }
     }
     
     playNotificationSound(type = 'success') {

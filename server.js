@@ -39,22 +39,26 @@ const questions = {
     "What's your most embarrassing autocorrect fail?"
   ],
   dare: [
-    "Do 20 jumping jacks",
-    "Sing your favorite song out loud",
-    "Do your best impression of a celebrity",
-    "Dance for 30 seconds without music",
-    "Tell a joke and make everyone laugh",
-    "Do 10 push-ups",
-    "Speak in an accent for the next 3 rounds",
-    "Do a cartwheel or handstand",
-    "Call someone and sing 'Happy Birthday' to them",
-    "Do your best animal impression",
-    "Do 15 squats",
-    "Sing the alphabet backwards",
-    "Do a TikTok dance",
-    "Speak only in rhymes for the next 2 rounds",
-    "Do 10 burpees",
-    "Imitate everyone in the room for 1 minute"
+    "Sing one line from your favorite song using your mic",
+    "Change your profile name to something funny for the next 2 rounds",
+    "Send a funny voice message pretending to be a robot",
+    "Speak only in questions for the next 3 minutes",
+    "Type every message in ALL CAPS for the next 2 rounds",
+    "Compliment everyone in the chat in one sentence each",
+    "Tell a made-up embarrassing story as if it’s real",
+    "Speak in a fake accent until your next turn",
+    "Use only emojis to answer the next two questions",
+    "Let another player choose your nickname for one round",
+    "Tell a joke — if no one laughs, you must tell another one!",
+    "Pretend to be a teacher and give the group a 10-second 'lesson'",
+    "Send a random word and make up a short story using it immediately",
+    "Describe your dream vacation in the most dramatic way possible",
+    "Say one nice thing about every person currently online",
+    "Sing any children’s song using your mic",
+    "Act like you’re a game show host for 30 seconds",
+    "Tell the group your most used emoji and explain why",
+    "Speak like a YouTuber doing an intro for 15 seconds",
+    "Let another player ask you any question and you must answer honestly"
   ]
 };
 
