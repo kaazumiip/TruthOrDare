@@ -725,6 +725,20 @@ class TruthOrDareGame {
             
             this.players = data.players;
             
+            // Clean up voice connection and audio elements
+            if (this.peerConnections[data.playerId]) {
+                console.log(`🔇 Cleaning up voice connection for ${data.player}`);
+                this.peerConnections[data.playerId].close();
+                delete this.peerConnections[data.playerId];
+            }
+            
+            // Clean up remote audio elements
+            if (this.remoteAudioElements && this.remoteAudioElements[data.playerId]) {
+                console.log(`🔇 Cleaning up audio element for ${data.player}`);
+                this.remoteAudioElements[data.playerId].remove();
+                delete this.remoteAudioElements[data.playerId];
+            }
+            
             // Mobile-specific debugging
             const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
             console.log(`📱 Mobile device: ${isMobile}, Players count: ${this.players.length}`);
@@ -2715,9 +2729,8 @@ class TruthOrDareGame {
                 this.localStream = null;
             }
             
-            // Close all peer connections
-            Object.values(this.peerConnections).forEach(pc => pc.close());
-            this.peerConnections = {};
+            // Clean up all voice connections
+            this.cleanupAllVoiceConnections();
             
             // Hide voice panel
             voicePanel.classList.add('hidden');
@@ -3217,10 +3230,32 @@ class TruthOrDareGame {
     // WebRTC Handler Functions
     async handleOffer(data) {
         try {
-            const peerConnection = new RTCPeerConnection({
-                iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
-            });
+            console.log(`📞 Handling offer from ${data.from}`);
             
+            // Use the same configuration as createPeerConnection
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const rtcConfig = isMobile ? {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' },
+                    { urls: 'stun:stun2.l.google.com:19302' }
+                ],
+                iceCandidatePoolSize: 5,
+                iceTransportPolicy: 'all',
+                bundlePolicy: 'max-bundle',
+                rtcpMuxPolicy: 'require'
+            } : {
+                iceServers: [
+                    { urls: 'stun:stun.l.google.com:19302' },
+                    { urls: 'stun:stun1.l.google.com:19302' },
+                    { urls: 'stun:stun2.l.google.com:19302' },
+                    { urls: 'stun:stun3.l.google.com:19302' },
+                    { urls: 'stun:stun4.l.google.com:19302' }
+                ],
+                iceCandidatePoolSize: 10
+            };
+            
+            const peerConnection = new RTCPeerConnection(rtcConfig);
             this.peerConnections[data.from] = peerConnection;
             
             // Add local stream if available
@@ -3232,11 +3267,18 @@ class TruthOrDareGame {
             
             // Handle incoming stream
             peerConnection.ontrack = (event) => {
+                console.log(`🎵 Received audio track from ${data.from}`);
                 const audio = document.createElement('audio');
                 audio.srcObject = event.streams[0];
                 audio.autoplay = true;
                 audio.volume = 0.8;
                 document.body.appendChild(audio);
+                
+                // Store reference for cleanup
+                if (!this.remoteAudioElements) {
+                    this.remoteAudioElements = {};
+                }
+                this.remoteAudioElements[data.from] = audio;
             };
             
             // Handle ICE candidates
@@ -3249,6 +3291,11 @@ class TruthOrDareGame {
                 }
             };
             
+            // Monitor connection state
+            peerConnection.onconnectionstatechange = () => {
+                console.log(`📞 Connection to ${data.from}: ${peerConnection.connectionState}`);
+            };
+            
             await peerConnection.setRemoteDescription(data.offer);
             const answer = await peerConnection.createAnswer();
             await peerConnection.setLocalDescription(answer);
@@ -3257,31 +3304,71 @@ class TruthOrDareGame {
                 to: data.from,
                 answer: answer
             });
+            
+            console.log(`📞 Sent answer to ${data.from}`);
         } catch (error) {
             console.error('Error handling offer:', error);
+            this.showNotification('Voice Connection Error', 'Failed to establish voice connection', 'error');
         }
     }
     
     async handleAnswer(data) {
         try {
+            console.log(`📞 Handling answer from ${data.from}`);
             const peerConnection = this.peerConnections[data.from];
             if (peerConnection) {
                 await peerConnection.setRemoteDescription(data.answer);
+                console.log(`📞 Answer processed for ${data.from}`);
+            } else {
+                console.warn(`No peer connection found for ${data.from}`);
             }
         } catch (error) {
             console.error('Error handling answer:', error);
+            this.showNotification('Voice Connection Error', 'Failed to process voice connection', 'error');
         }
     }
     
     async handleIceCandidate(data) {
         try {
+            console.log(`🧊 Handling ICE candidate from ${data.from}`);
             const peerConnection = this.peerConnections[data.from];
             if (peerConnection) {
                 await peerConnection.addIceCandidate(data.candidate);
+                console.log(`🧊 ICE candidate processed for ${data.from}`);
+            } else {
+                console.warn(`No peer connection found for ICE candidate from ${data.from}`);
             }
         } catch (error) {
             console.error('Error handling ICE candidate:', error);
+            // Don't show notification for ICE candidate errors as they're often non-critical
         }
+    }
+    
+    // Clean up all voice connections and audio elements
+    cleanupAllVoiceConnections() {
+        console.log('🔇 Cleaning up all voice connections');
+        
+        // Close all peer connections
+        Object.keys(this.peerConnections).forEach(playerId => {
+            if (this.peerConnections[playerId]) {
+                console.log(`🔇 Closing connection to ${playerId}`);
+                this.peerConnections[playerId].close();
+            }
+        });
+        this.peerConnections = {};
+        
+        // Remove all remote audio elements
+        if (this.remoteAudioElements) {
+            Object.keys(this.remoteAudioElements).forEach(playerId => {
+                if (this.remoteAudioElements[playerId]) {
+                    console.log(`🔇 Removing audio element for ${playerId}`);
+                    this.remoteAudioElements[playerId].remove();
+                }
+            });
+            this.remoteAudioElements = {};
+        }
+        
+        console.log('🔇 Voice cleanup completed');
     }
     
     async createPeerConnection(playerId) {
@@ -4021,6 +4108,9 @@ class TruthOrDareGame {
         this.gameStarted = false;
         this.voiceEnabled = false;
         this.chatEnabled = false;
+        
+        // Clean up all voice connections
+        this.cleanupAllVoiceConnections();
         
         // Reset form inputs
         document.getElementById('hostName').value = '';
